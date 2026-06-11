@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import { ABOUT_HERO_IMAGE } from '../../constants/assets'
 import { useMountReveal } from '../../hooks/useMountReveal'
 
 export default function AboutHero() {
+  const { t } = useTranslation()
   const ready = useMountReveal()
 
   const scrollToOverview = (event) => {
@@ -49,7 +51,7 @@ export default function AboutHero() {
             ].join(' ')}
             style={{ transitionDelay: '120ms' }}
           >
-            About Oasis Hospital
+            {t('hero.about.eyebrow')}
           </p>
 
           <h1
@@ -59,7 +61,7 @@ export default function AboutHero() {
             ].join(' ')}
             style={{ transitionDelay: '220ms' }}
           >
-            Our Commitment to Mental Health Care
+            {t('hero.about.title')}
           </h1>
 
           <p
@@ -69,8 +71,7 @@ export default function AboutHero() {
             ].join(' ')}
             style={{ transitionDelay: '340ms' }}
           >
-            We are a healthcare system dedicated to improving access to mental health services
-            through early screening, community support, and clinician-guided care.
+            {t('hero.about.subtitle')}
           </p>
 
           <div
@@ -85,13 +86,13 @@ export default function AboutHero() {
               onClick={scrollToOverview}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-brand px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition-all duration-200 hover:bg-teal-dark hover:shadow-lg hover:shadow-teal-brand/25 sm:w-auto sm:min-w-[11rem] md:px-10 md:py-4"
             >
-              Learn More
+              {t('common.learnMore')}
             </a>
             <a
-              href="/#appointment"
+              href="/contact"
               className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-white/70 bg-white/5 px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white/15 sm:w-auto sm:min-w-[11rem] md:px-10 md:py-4"
             >
-              Contact Hospital
+              {t('common.contactHospital')}
             </a>
           </div>
         </div>

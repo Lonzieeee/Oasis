@@ -6,46 +6,17 @@ import {
   LuHeartPulse,
   LuStethoscope,
 } from 'react-icons/lu'
+import { useTranslation } from 'react-i18next'
 import { useInView } from '../hooks/useInView'
 import ParticleCanvas from './ParticleCanvas'
 
-const SERVICES = [
-  {
-    icon: LuClipboardCheck,
-    title: 'Early Mental Health Screening',
-    description:
-      'Detect mental health risks early using standardized assessment tools like PHQ-9 and GAD-7 — helping identify concerns before they escalate and guiding you toward timely support.',
-  },
-  {
-    icon: LuHeartPulse,
-    title: 'Mood & Wellbeing Tracking',
-    description:
-      'Track daily mood, stress levels, and emotional wellbeing over time with simple check-ins that reveal patterns and help you understand your mental health journey.',
-  },
-  {
-    icon: LuBot,
-    title: 'AI-Assisted Support',
-    description:
-      'Receive guided emotional support and personalized insights based on your inputs — available anytime to help you reflect, cope, and stay on track between sessions.',
-  },
-  {
-    icon: LuStethoscope,
-    title: 'Clinician Dashboard',
-    description:
-      'Enable healthcare providers to monitor patient progress, risk levels, and screening results in one secure view — so care teams can respond proactively and collaboratively.',
-  },
-  {
-    icon: LuChartLine,
-    title: 'Progress & Analytics',
-    description:
-      'Visualize mental health trends and improvements over time with clear charts and summaries that turn your wellbeing data into meaningful, actionable insights.',
-  },
-  {
-    icon: LuGlobe,
-    title: 'Accessible Digital Care',
-    description:
-      'Mobile-friendly, simple, and designed for diverse communities and languages — bringing quality mental health support to everyone, wherever they are.',
-  },
+const SERVICE_ITEMS = [
+  { key: 'screening', icon: LuClipboardCheck },
+  { key: 'mood', icon: LuHeartPulse },
+  { key: 'ai', icon: LuBot },
+  { key: 'clinician', icon: LuStethoscope },
+  { key: 'analytics', icon: LuChartLine },
+  { key: 'accessible', icon: LuGlobe },
 ]
 
 function AccentIcon() {
@@ -62,6 +33,7 @@ function AccentIcon() {
 }
 
 export default function Services() {
+  const { t } = useTranslation()
   const [sectionRef, headerInView] = useInView({ threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
   const [cardsRef, cardsInView] = useInView({ threshold: 0.05, rootMargin: '0px 0px -6% 0px' })
 
@@ -82,7 +54,7 @@ export default function Services() {
             ].join(' ')}
           >
             <AccentIcon />
-            What We Offer
+            {t('services.title')}
           </h2>
 
           <div
@@ -97,8 +69,7 @@ export default function Services() {
               aria-hidden="true"
             />
             <p className="text-[14px] leading-relaxed text-neutral-600 sm:text-[15px] md:text-base">
-              A comprehensive digital mental health system designed for patients, clinicians,
-              and healthcare providers.
+              {t('services.subtitle')}
             </p>
           </div>
         </header>
@@ -107,12 +78,12 @@ export default function Services() {
           ref={cardsRef}
           className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:mt-16 xl:grid-cols-3 xl:gap-6 2xl:gap-8"
         >
-          {SERVICES.map((service, index) => {
+          {SERVICE_ITEMS.map((service, index) => {
             const Icon = service.icon
 
             return (
               <article
-                key={service.title}
+                key={service.key}
                 className={[
                   'group reveal-card flex h-full flex-col rounded-xl border border-teal-brand/35 bg-white/85 p-5 shadow-sm shadow-purple-brand/5 backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-300 hover:border-teal-brand hover:bg-white/95 hover:shadow-md hover:shadow-teal-brand/10 sm:p-6 md:p-7',
                   cardsInView ? 'in-view' : '',
@@ -124,11 +95,11 @@ export default function Services() {
                 </div>
 
                 <h3 className="mb-2 font-serif text-base leading-snug text-purple-brand sm:mb-3 sm:text-lg md:text-xl">
-                  {service.title}
+                  {t(`services.items.${service.key}.title`)}
                 </h3>
 
                 <p className="flex-1 text-[13px] leading-relaxed text-neutral-600 sm:text-[14px] md:text-[15px]">
-                  {service.description}
+                  {t(`services.items.${service.key}.description`)}
                 </p>
 
                 <div className="mt-4 h-px w-10 bg-teal-brand/60 transition-all duration-300 group-hover:w-14 group-hover:bg-teal-brand sm:mt-5" />

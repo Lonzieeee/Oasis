@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { LOGO_URL } from '../constants/assets'
 import { useActiveSection } from '../hooks/useActiveSection'
 import LanguageSelector from './LanguageSelector'
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/', sectionId: 'home' },
-  { label: 'About', to: '/about', sectionId: 'about-page' },
-  { label: 'Technology', to: '/technology', sectionId: 'technology-page' },
-  { label: 'Contact', to: '/contact', sectionId: 'contact-page' },
+  { labelKey: 'nav.home', to: '/', sectionId: 'home' },
+  { labelKey: 'nav.about', to: '/about', sectionId: 'about-page' },
+  { labelKey: 'nav.technology', to: '/technology', sectionId: 'technology-page' },
+  { labelKey: 'nav.contact', to: '/contact', sectionId: 'contact-page' },
 ]
 
 function NavLink({ label, to, active, onClick }) {
@@ -28,7 +29,7 @@ function NavLink({ label, to, active, onClick }) {
   )
 }
 
-function BookAppointmentButton({ className = '' }) {
+function BookAppointmentButton({ className = '', label }) {
   return (
     <span
       aria-disabled="true"
@@ -37,12 +38,13 @@ function BookAppointmentButton({ className = '' }) {
         className,
       ].join(' ')}
     >
-      Book Appointment
+      {label}
     </span>
   )
 }
 
 export default function Navbar() {
+  const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
   const isHome = pathname === '/'
@@ -69,12 +71,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-neutral-100 bg-white/95 backdrop-blur-md">
       <nav
         className="safe-px mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-3 py-3 sm:gap-4 sm:py-3.5 md:px-6 md:py-4 xl:grid-cols-[1fr_auto_1fr] xl:px-10"
-        aria-label="Main navigation"
+        aria-label={t('nav.mainNav')}
       >
         <Link to="/" className="shrink-0 justify-self-start" onClick={closeMenu}>
           <img
             src={LOGO_URL}
-            alt="Oasis Mental"
+            alt={t('common.logoAlt')}
             className="h-8 w-auto sm:h-9 md:h-10 xl:h-11"
             width={150}
             height={40}
@@ -83,9 +85,9 @@ export default function Navbar() {
 
         <ul className="hidden items-center justify-center gap-5 xl:flex xl:gap-8 2xl:gap-10">
           {NAV_LINKS.map((link) => (
-            <li key={link.label}>
+            <li key={link.labelKey}>
               <NavLink
-                label={link.label}
+                label={t(link.labelKey)}
                 to={link.to}
                 active={isLinkActive(link)}
                 onClick={closeMenu}
@@ -96,7 +98,7 @@ export default function Navbar() {
 
         <div className="hidden items-center justify-end gap-3 justify-self-end xl:flex">
           <LanguageSelector />
-          <BookAppointmentButton />
+          <BookAppointmentButton label={t('nav.bookAppointment')} />
         </div>
 
         <button
@@ -104,7 +106,7 @@ export default function Navbar() {
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center justify-self-end rounded-lg text-purple-brand xl:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? (
@@ -128,7 +130,7 @@ export default function Navbar() {
       >
         <ul className="flex flex-col md:px-2">
           {NAV_LINKS.map((link) => (
-            <li key={link.label}>
+            <li key={link.labelKey}>
               <Link
                 to={link.to}
                 onClick={closeMenu}
@@ -137,7 +139,7 @@ export default function Navbar() {
                   isLinkActive(link) ? 'text-purple-brand' : 'text-neutral-700',
                 ].join(' ')}
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             </li>
           ))}
@@ -145,7 +147,7 @@ export default function Navbar() {
 
         <div className="mt-2 flex flex-col items-stretch gap-3 border-t border-neutral-100 pt-4 md:max-w-sm md:px-2">
           <LanguageSelector />
-          <BookAppointmentButton className="w-full" />
+          <BookAppointmentButton className="w-full" label={t('nav.bookAppointment')} />
         </div>
       </div>
     </header>

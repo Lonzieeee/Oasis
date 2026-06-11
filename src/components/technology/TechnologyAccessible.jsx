@@ -1,12 +1,8 @@
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { LuGlobe, LuTabletSmartphone, LuWifiLow } from 'react-icons/lu'
 import { useInView } from '../../hooks/useInView'
 import { useLoopTypewriter } from '../../hooks/useLoopTypewriter'
-
-const BANNER_LINES = [
-  'Accessible care for all communities',
-  'Designed for mobile-first access, low connectivity environments, and multilingual populations.',
-  'Because mental health care should not be limited by location or language.',
-]
 
 const BANNER_TYPEWRITER_OPTIONS = {
   typeSpeed: 62,
@@ -17,12 +13,10 @@ const BANNER_TYPEWRITER_OPTIONS = {
   startDelay: 500,
 }
 
-const FEATURES = [
+const FEATURE_CONFIG = [
   {
+    key: 'mobile',
     icon: LuTabletSmartphone,
-    title: 'Mobile-First Access',
-    description:
-      'The system is designed primarily for mobile devices to ensure accessibility in communities where smartphones are the main access point.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-brand',
     hoverIcon: 'group-hover:bg-purple-brand group-hover:text-white',
@@ -30,10 +24,8 @@ const FEATURES = [
     shadow: 'shadow-purple-brand/5 hover:shadow-purple-brand/12',
   },
   {
+    key: 'connectivity',
     icon: LuWifiLow,
-    title: 'Low Connectivity Support',
-    description:
-      'The platform is optimized for low-bandwidth environments to ensure usability in rural and resource-limited settings.',
     iconBg: 'bg-teal-brand/10',
     iconColor: 'text-teal-brand',
     hoverIcon: 'group-hover:bg-teal-brand group-hover:text-white',
@@ -41,10 +33,8 @@ const FEATURES = [
     shadow: 'shadow-teal-brand/5 hover:shadow-teal-brand/12',
   },
   {
+    key: 'multilingual',
     icon: LuGlobe,
-    title: 'Multilingual Support',
-    description:
-      'Users can access services in multiple local languages to improve understanding, communication, and trust in care delivery.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-dark',
     hoverIcon: 'group-hover:bg-purple-dark group-hover:text-white',
@@ -68,11 +58,31 @@ function AccentIcon() {
 }
 
 export default function TechnologyAccessible() {
+  const { t } = useTranslation()
   const [sectionRef, headerInView] = useInView({ threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
   const [cardsRef, cardsInView] = useInView({ threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
   const [bannerRef, bannerInView] = useInView({ threshold: 0.2, rootMargin: '0px 0px -8% 0px' })
 
-  const { displayed: typedLines, activeIndex, isDeleting } = useLoopTypewriter(BANNER_LINES, {
+  const features = useMemo(
+    () =>
+      FEATURE_CONFIG.map((feature) => ({
+        ...feature,
+        title: t(`technology.accessible.cards.${feature.key}.title`),
+        description: t(`technology.accessible.cards.${feature.key}.description`),
+      })),
+    [t],
+  )
+
+  const bannerLines = useMemo(
+    () => [
+      t('technology.accessible.banner.line1'),
+      t('technology.accessible.banner.line2'),
+      t('technology.accessible.banner.line3'),
+    ],
+    [t],
+  )
+
+  const { displayed: typedLines, activeIndex, isDeleting } = useLoopTypewriter(bannerLines, {
     ...BANNER_TYPEWRITER_OPTIONS,
     enabled: bannerInView,
   })
@@ -98,7 +108,7 @@ export default function TechnologyAccessible() {
             style={{ '--reveal-delay': '60ms' }}
           >
             <AccentIcon />
-            Accessible Digital Health Systems
+            {t('technology.accessible.title')}
           </h2>
 
           <div
@@ -116,8 +126,7 @@ export default function TechnologyAccessible() {
               aria-hidden="true"
             />
             <p className="text-[14px] leading-relaxed text-neutral-600 sm:text-[15px] md:text-base">
-              We design healthcare technology that is simple, inclusive, and accessible across
-              different communities, languages, and levels of digital access.
+              {t('technology.accessible.subtitle')}
             </p>
           </div>
 
@@ -135,12 +144,12 @@ export default function TechnologyAccessible() {
           ref={cardsRef}
           className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-3 lg:gap-6"
         >
-          {FEATURES.map((feature, index) => {
+          {features.map((feature, index) => {
             const Icon = feature.icon
 
             return (
               <article
-                key={feature.title}
+                key={feature.key}
                 className={[
                   'about-highlight-card group reveal-card flex h-full flex-col rounded-2xl border bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.05)] transition-[border-color,box-shadow,background-color] duration-300 hover:bg-white sm:p-6',
                   feature.border,
@@ -208,7 +217,7 @@ export default function TechnologyAccessible() {
 
             <h3 className="min-h-[2.6rem] font-serif text-[clamp(1.35rem,2.5vw+0.5rem,2rem)] font-medium leading-snug text-purple-brand sm:min-h-[2.75rem]">
               <span aria-hidden="true">{typedLines[0]}</span>
-              <span className="sr-only">{BANNER_LINES[0]}</span>
+              <span className="sr-only">{bannerLines[0]}</span>
               {activeIndex === 0 && !isDeleting && (
                 <span className="typewriter-cursor ml-0.5 inline-block h-[0.85em] w-0.5 align-middle bg-teal-brand" />
               )}
@@ -216,7 +225,7 @@ export default function TechnologyAccessible() {
 
             <p className="mt-4 min-h-[3.25em] text-[14px] leading-relaxed text-neutral-600 sm:min-h-[3em] sm:text-[15px] md:text-base">
               <span aria-hidden="true">{typedLines[1]}</span>
-              <span className="sr-only">{BANNER_LINES[1]}</span>
+              <span className="sr-only">{bannerLines[1]}</span>
               {activeIndex === 1 && (
                 <span className="typewriter-cursor ml-0.5 inline-block h-[1em] w-0.5 align-middle bg-teal-brand" />
               )}
@@ -224,7 +233,7 @@ export default function TechnologyAccessible() {
 
             <p className="mt-3 min-h-[1.5em] font-serif text-lg font-medium text-teal-brand sm:text-xl">
               <span aria-hidden="true">{typedLines[2]}</span>
-              <span className="sr-only">{BANNER_LINES[2]}</span>
+              <span className="sr-only">{bannerLines[2]}</span>
               {activeIndex === 2 && (
                 <span
                   className={[

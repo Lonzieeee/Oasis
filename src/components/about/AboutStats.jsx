@@ -1,11 +1,12 @@
+import { useTranslation } from 'react-i18next'
 import { ABOUT_STATS_IMAGE } from '../../constants/assets'
 import { useCountUp } from '../../hooks/useCountUp'
 import { useInView } from '../../hooks/useInView'
 
 const STATS = [
-  { value: 200, suffix: 'k+', label: 'People Served' },
-  { value: 5, suffix: '+', label: 'Healthcare Facilities' },
-  { value: 3, suffix: '', label: 'Care Pathways' },
+  { value: 200, suffix: 'k+', labelKey: 'people' },
+  { value: 5, suffix: '+', labelKey: 'facilities' },
+  { value: 3, suffix: '', labelKey: 'pathways' },
 ]
 
 function StatItem({ value, suffix, label, delay, inView }) {
@@ -28,6 +29,7 @@ function StatItem({ value, suffix, label, delay, inView }) {
 }
 
 export default function AboutStats() {
+  const { t } = useTranslation()
   const [sectionRef, inView] = useInView({ threshold: 0.2, rootMargin: '0px 0px -6% 0px' })
 
   return (
@@ -55,10 +57,10 @@ export default function AboutStats() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8 lg:gap-12">
           {STATS.map((stat, index) => (
             <StatItem
-              key={stat.label}
+              key={stat.labelKey}
               value={stat.value}
               suffix={stat.suffix}
-              label={stat.label}
+              label={t(`about.stats.${stat.labelKey}`)}
               delay={120 + index * 140}
               inView={inView}
             />

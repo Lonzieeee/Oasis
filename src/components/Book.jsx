@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   LuBadgeCheck,
   LuCalendarDays,
@@ -13,38 +14,15 @@ import {
 import { useInView } from '../hooks/useInView'
 import ParticleCanvas from './ParticleCanvas'
 
-const STEPS = [
-  {
-    icon: LuClipboardPen,
-    title: 'Submit a Request',
-    description: 'Complete the appointment request form.',
-  },
-  {
-    icon: LuHeartHandshake,
-    title: 'Care Team Review',
-    description:
-      'Our team reviews your request and identifies the most appropriate support pathway.',
-  },
-  {
-    icon: LuBadgeCheck,
-    title: 'Appointment Confirmation',
-    description: 'You will be contacted with appointment details and next steps.',
-  },
+const STEP_KEYS = [
+  { key: 'submit', icon: LuClipboardPen },
+  { key: 'review', icon: LuHeartHandshake },
+  { key: 'confirm', icon: LuBadgeCheck },
 ]
 
-const SERVICE_TYPES = [
-  'Mental Health Screening',
-  'Counselling Session',
-  'Follow-up Consultation',
-  'Family Support Session',
-  'Other',
-]
+const SERVICE_TYPE_KEYS = ['screening', 'counselling', 'followUp', 'family', 'other']
 
-const CARE_MODES = [
-  { value: 'in-person', label: 'In-person' },
-  { value: 'online', label: 'Online' },
-  { value: 'either', label: 'Either' },
-]
+const CARE_MODE_KEYS = ['inPerson', 'online', 'either']
 
 const INITIAL_FORM = {
   fullName: '',
@@ -75,33 +53,33 @@ function validateForm(values) {
   const errors = {}
 
   if (!values.fullName.trim()) {
-    errors.fullName = 'Full name is required.'
+    errors.fullName = 'fullNameRequired'
   }
 
   if (!values.phone.trim()) {
-    errors.phone = 'Phone number is required.'
+    errors.phone = 'phoneRequired'
   } else if (!/^[\d\s+()-]{7,}$/.test(values.phone.trim())) {
-    errors.phone = 'Enter a valid phone number.'
+    errors.phone = 'phoneInvalid'
   }
 
   if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = 'Enter a valid email address.'
+    errors.email = 'emailInvalid'
   }
 
   if (!values.serviceType) {
-    errors.serviceType = 'Please select a service.'
+    errors.serviceType = 'serviceTypeRequired'
   }
 
   if (!values.careMode) {
-    errors.careMode = 'Please choose how you would like to be seen.'
+    errors.careMode = 'careModeRequired'
   }
 
   if (!values.preferredDate) {
-    errors.preferredDate = 'Preferred date is required.'
+    errors.preferredDate = 'preferredDateRequired'
   }
 
   if (!values.preferredTime) {
-    errors.preferredTime = 'Preferred time is required.'
+    errors.preferredTime = 'preferredTimeRequired'
   }
 
   return errors
@@ -139,7 +117,7 @@ function SectionLegend({ icon: Icon, children }) {
   )
 }
 
-function TimelineStep({ icon: StepIcon, index, title, description, isLast }) {
+function TimelineStep({ icon: StepIcon, index, stepLabel, title, description, isLast }) {
   return (
     <li className={['relative flex gap-4 sm:gap-5', isLast ? '' : 'pb-8'].join(' ')}>
       <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-teal-brand/30 bg-white text-teal-brand shadow-sm sm:h-11 sm:w-11">
@@ -147,7 +125,7 @@ function TimelineStep({ icon: StepIcon, index, title, description, isLast }) {
       </span>
       <div className="pt-1.5">
         <p className="text-[10px] font-semibold tracking-[0.14em] text-teal-brand uppercase">
-          Step {index + 1}
+          {stepLabel}
         </p>
         <h3 className="mt-0.5 font-serif text-lg leading-snug text-purple-brand sm:text-xl">
           {title}
@@ -159,11 +137,22 @@ function TimelineStep({ icon: StepIcon, index, title, description, isLast }) {
 }
 
 export default function Book() {
+  const { t } = useTranslation()
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
   const [showErrors, setShowErrors] = useState(false)
   const [sectionRef, inView] = useInView({ threshold: 0.1, rootMargin: '0px 0px -8% 0px' })
+
+  const steps = useMemo(
+    () =>
+      STEP_KEYS.map((step) => ({
+        ...step,
+        title: t(`book.steps.${step.key}.title`),
+        description: t(`book.steps.${step.key}.description`),
+      })),
+    [t],
+  )
 
   const errorCount = Object.keys(errors).length
 
@@ -205,12 +194,10 @@ export default function Book() {
             ].join(' ')}
           >
             <h2 className="font-serif text-[clamp(1.75rem,3vw+0.5rem,2.5rem)] leading-tight font-medium text-purple-brand">
-              Request Mental Health Support
+              {t('book.title')}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-neutral-600 md:text-base">
-              Whether you need a mental health assessment, counselling session, follow-up
-              consultation, or wellbeing support, our care team is available to guide you through
-              the next steps.
+              {t('book.subtitle')}
             </p>
 
             <ol className="relative mt-8 sm:mt-10">
@@ -219,14 +206,15 @@ export default function Book() {
                 aria-hidden="true"
               />
 
-              {STEPS.map((step, index) => (
+              {steps.map((step, index) => (
                 <TimelineStep
-                  key={step.title}
+                  key={step.key}
                   icon={step.icon}
                   index={index}
+                  stepLabel={t('book.stepLabel', { step: index + 1 })}
                   title={step.title}
                   description={step.description}
-                  isLast={index === STEPS.length - 1}
+                  isLast={index === steps.length - 1}
                 />
               ))}
             </ol>
@@ -238,11 +226,10 @@ export default function Book() {
                 </span>
                 <div>
                   <h3 className="font-serif text-lg leading-snug text-purple-brand sm:text-xl">
-                    Language Accessibility
+                    {t('book.languageCard.title')}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-                    Support is available in English, Swahili, and other local languages where
-                    possible to ensure effective communication and a comfortable care experience.
+                    {t('book.languageCard.description')}
                   </p>
                 </div>
               </div>
@@ -262,10 +249,9 @@ export default function Book() {
                   <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-teal-brand/10 text-teal-brand">
                     <LuCircleCheck className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                   </span>
-                  <p className="font-serif text-2xl text-purple-brand">Request received.</p>
+                  <p className="font-serif text-2xl text-purple-brand">{t('book.success.title')}</p>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600">
-                    Thank you for reaching out. Our care team will review your request and contact
-                    you with appointment details and next steps.
+                    {t('book.success.message')}
                   </p>
                 </div>
               ) : (
@@ -276,19 +262,19 @@ export default function Book() {
                       role="alert"
                       aria-live="polite"
                     >
-                      <p className="font-medium">Please complete the required fields below.</p>
+                      <p className="font-medium">{t('book.formError')}</p>
                       <p className="mt-1 text-xs text-red-600/90">
-                        {errorCount} field{errorCount === 1 ? '' : 's'} need{errorCount === 1 ? 's' : ''} your attention.
+                        {t('book.formErrorCount', { count: errorCount })}
                       </p>
                     </div>
                   )}
 
                   <fieldset className="space-y-3.5">
-                    <SectionLegend icon={LuUser}>Personal Information</SectionLegend>
+                    <SectionLegend icon={LuUser}>{t('book.sections.personalInformation')}</SectionLegend>
 
                     <label className="block">
                       <span className={labelClass}>
-                        Full Name
+                        {t('book.fields.fullName')}
                         <RequiredMark />
                       </span>
                       <input
@@ -298,16 +284,19 @@ export default function Book() {
                         onChange={(event) => updateField('fullName', event.target.value)}
                         autoComplete="name"
                         className={getInputClass(Boolean(errors.fullName))}
-                        placeholder="Your full name"
+                        placeholder={t('book.placeholders.fullName')}
                         aria-invalid={Boolean(errors.fullName)}
                         aria-describedby={errors.fullName ? 'error-fullName' : undefined}
                       />
-                      <FieldError id="error-fullName" message={errors.fullName} />
+                      <FieldError
+                        id="error-fullName"
+                        message={errors.fullName ? t(`book.errors.${errors.fullName}`) : ''}
+                      />
                     </label>
 
                     <label className="block">
                       <span className={labelClass}>
-                        Phone Number
+                        {t('book.fields.phone')}
                         <RequiredMark />
                       </span>
                       <input
@@ -317,17 +306,20 @@ export default function Book() {
                         onChange={(event) => updateField('phone', event.target.value)}
                         autoComplete="tel"
                         className={getInputClass(Boolean(errors.phone))}
-                        placeholder="+254 ..."
+                        placeholder={t('book.placeholders.phone')}
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'error-phone' : undefined}
                       />
-                      <FieldError id="error-phone" message={errors.phone} />
+                      <FieldError
+                        id="error-phone"
+                        message={errors.phone ? t(`book.errors.${errors.phone}`) : ''}
+                      />
                     </label>
 
                     <label className="block">
                       <span className={labelClass}>
-                        Email{' '}
-                        <span className="font-normal text-neutral-400">(optional)</span>
+                        {t('book.fields.email')}{' '}
+                        <span className="font-normal text-neutral-400">{t('book.fields.emailOptional')}</span>
                       </span>
                       <input
                         type="email"
@@ -336,21 +328,24 @@ export default function Book() {
                         onChange={(event) => updateField('email', event.target.value)}
                         autoComplete="email"
                         className={getInputClass(Boolean(errors.email))}
-                        placeholder="you@example.com"
+                        placeholder={t('book.placeholders.email')}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'error-email' : undefined}
                       />
-                      <FieldError id="error-email" message={errors.email} />
+                      <FieldError
+                        id="error-email"
+                        message={errors.email ? t(`book.errors.${errors.email}`) : ''}
+                      />
                     </label>
                   </fieldset>
 
                   <fieldset className="space-y-3.5">
-                    <SectionLegend icon={LuHeartPulse}>Service Required</SectionLegend>
+                    <SectionLegend icon={LuHeartPulse}>{t('book.sections.serviceRequired')}</SectionLegend>
 
                     <div className="grid gap-3.5 sm:grid-cols-2">
                       <label className="block">
                         <span className={labelClass}>
-                          Service
+                          {t('book.fields.service')}
                           <RequiredMark />
                         </span>
                         <select
@@ -362,20 +357,23 @@ export default function Book() {
                           aria-describedby={errors.serviceType ? 'error-serviceType' : undefined}
                         >
                           <option value="" disabled>
-                            Select a service
+                            {t('book.placeholders.selectService')}
                           </option>
-                          {SERVICE_TYPES.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
+                          {SERVICE_TYPE_KEYS.map((key) => (
+                            <option key={key} value={key}>
+                              {t(`book.serviceTypes.${key}`)}
                             </option>
                           ))}
                         </select>
-                        <FieldError id="error-serviceType" message={errors.serviceType} />
+                        <FieldError
+                          id="error-serviceType"
+                          message={errors.serviceType ? t(`book.errors.${errors.serviceType}`) : ''}
+                        />
                       </label>
 
                       <label className="block">
                         <span className={labelClass}>
-                          Appointment Mode
+                          {t('book.fields.appointmentMode')}
                           <RequiredMark />
                         </span>
                         <select
@@ -387,26 +385,29 @@ export default function Book() {
                           aria-describedby={errors.careMode ? 'error-careMode' : undefined}
                         >
                           <option value="" disabled>
-                            Select mode
+                            {t('book.placeholders.selectMode')}
                           </option>
-                          {CARE_MODES.map((mode) => (
-                            <option key={mode.value} value={mode.value}>
-                              {mode.label}
+                          {CARE_MODE_KEYS.map((key) => (
+                            <option key={key} value={key}>
+                              {t(`book.careModes.${key}`)}
                             </option>
                           ))}
                         </select>
-                        <FieldError id="error-careMode" message={errors.careMode} />
+                        <FieldError
+                          id="error-careMode"
+                          message={errors.careMode ? t(`book.errors.${errors.careMode}`) : ''}
+                        />
                       </label>
                     </div>
                   </fieldset>
 
                   <fieldset className="space-y-3.5">
-                    <SectionLegend icon={LuCalendarDays}>Appointment Preferences</SectionLegend>
+                    <SectionLegend icon={LuCalendarDays}>{t('book.sections.appointmentPreferences')}</SectionLegend>
 
                     <div className="grid gap-3.5 sm:grid-cols-2">
                       <label className="block">
                         <span className={labelClass}>
-                          Preferred Date
+                          {t('book.fields.preferredDate')}
                           <RequiredMark />
                         </span>
                         <input
@@ -418,12 +419,15 @@ export default function Book() {
                           aria-invalid={Boolean(errors.preferredDate)}
                           aria-describedby={errors.preferredDate ? 'error-preferredDate' : undefined}
                         />
-                        <FieldError id="error-preferredDate" message={errors.preferredDate} />
+                        <FieldError
+                          id="error-preferredDate"
+                          message={errors.preferredDate ? t(`book.errors.${errors.preferredDate}`) : ''}
+                        />
                       </label>
 
                       <label className="block">
                         <span className={labelClass}>
-                          Preferred Time
+                          {t('book.fields.preferredTime')}
                           <RequiredMark />
                         </span>
                         <input
@@ -435,18 +439,21 @@ export default function Book() {
                           aria-invalid={Boolean(errors.preferredTime)}
                           aria-describedby={errors.preferredTime ? 'error-preferredTime' : undefined}
                         />
-                        <FieldError id="error-preferredTime" message={errors.preferredTime} />
+                        <FieldError
+                          id="error-preferredTime"
+                          message={errors.preferredTime ? t(`book.errors.${errors.preferredTime}`) : ''}
+                        />
                       </label>
                     </div>
                   </fieldset>
 
                   <fieldset className="space-y-3.5">
-                    <SectionLegend icon={LuMessageSquareText}>Additional Information</SectionLegend>
+                    <SectionLegend icon={LuMessageSquareText}>{t('book.sections.additionalInformation')}</SectionLegend>
 
                     <label className="block">
                       <span className={labelClass}>
-                        Notes{' '}
-                        <span className="font-normal text-neutral-400">(optional)</span>
+                        {t('book.fields.notes')}{' '}
+                        <span className="font-normal text-neutral-400">{t('book.fields.notesOptional')}</span>
                       </span>
                       <textarea
                         name="notes"
@@ -454,7 +461,7 @@ export default function Book() {
                         value={form.notes}
                         onChange={(event) => updateField('notes', event.target.value)}
                         className={`${getInputClass(false)} resize-none`}
-                        placeholder="Briefly describe how we can assist you."
+                        placeholder={t('book.placeholders.notes')}
                       />
                     </label>
                   </fieldset>
@@ -464,7 +471,7 @@ export default function Book() {
                     className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-teal-brand px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-teal-dark"
                   >
                     <LuHeartHandshake className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                    Connect With Our Care Team
+                    {t('book.submitButton')}
                   </button>
                 </form>
               )}

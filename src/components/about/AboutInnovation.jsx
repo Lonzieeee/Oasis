@@ -1,13 +1,13 @@
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { LuActivity, LuBrainCircuit, LuWorkflow } from 'react-icons/lu'
 import { useInView } from '../../hooks/useInView'
 import ParticleCanvas from '../ParticleCanvas'
 
-const CARDS = [
+const CARD_CONFIG = [
   {
+    key: 'ai',
     icon: LuBrainCircuit,
-    title: 'AI-Enabled Care',
-    description:
-      'We use responsible AI to support early mental health screening, surface meaningful behavioral insights from patient data, and give clinicians clearer decision support so care teams can respond sooner and with greater confidence, without replacing human judgment.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-brand',
     hoverIcon: 'group-hover:bg-purple-brand group-hover:text-white',
@@ -15,10 +15,8 @@ const CARDS = [
     shadow: 'shadow-purple-brand/5 hover:shadow-purple-brand/12',
   },
   {
+    key: 'integrated',
     icon: LuWorkflow,
-    title: 'Integrated Healthcare Systems',
-    description:
-      'Our model connects hospital based care, community outreach, and digital health tools into one coordinated system creating a unified patient journey and stronger continuity of care across every touchpoint.',
     iconBg: 'bg-teal-brand/10',
     iconColor: 'text-teal-brand',
     hoverIcon: 'group-hover:bg-teal-brand group-hover:text-white',
@@ -26,10 +24,8 @@ const CARDS = [
     shadow: 'shadow-teal-brand/5 hover:shadow-teal-brand/12',
   },
   {
+    key: 'data',
     icon: LuActivity,
-    title: 'Data-Driven Mental Health',
-    description:
-      'Structured data helps us monitor patient progress over time, improve outcomes, support clinical decisions, and identify risk early turning wellbeing information into actionable insight for patients and care teams alike.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-dark',
     hoverIcon: 'group-hover:bg-purple-dark group-hover:text-white',
@@ -52,8 +48,19 @@ function AccentIcon() {
 }
 
 export default function AboutInnovation() {
+  const { t } = useTranslation()
   const [sectionRef, headerInView] = useInView({ threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
   const [cardsRef, cardsInView] = useInView({ threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+
+  const cards = useMemo(
+    () =>
+      CARD_CONFIG.map((card) => ({
+        ...card,
+        title: t(`about.innovation.cards.${card.key}.title`),
+        description: t(`about.innovation.cards.${card.key}.description`),
+      })),
+    [t],
+  )
 
   return (
     <section
@@ -73,7 +80,7 @@ export default function AboutInnovation() {
             style={{ '--reveal-delay': '60ms' }}
           >
             <AccentIcon />
-            Advancing Healthcare Through Innovation
+            {t('about.innovation.title')}
           </h2>
 
           <div
@@ -91,10 +98,7 @@ export default function AboutInnovation() {
               aria-hidden="true"
             />
             <p className="text-[14px] leading-relaxed text-neutral-600 sm:text-[15px] md:text-base">
-              We are committed to advancing mental health care through innovation that integrates
-              clinical expertise, community engagement, and digital health technologies. Our goal is to
-              strengthen healthcare systems that are scalable, accessible, and capable of addressing
-              evolving mental health needs across regions.
+              {t('about.innovation.subtitle')}
             </p>
           </div>
 
@@ -112,12 +116,12 @@ export default function AboutInnovation() {
           ref={cardsRef}
           className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-6"
         >
-          {CARDS.map((card, index) => {
+          {cards.map((card, index) => {
             const Icon = card.icon
 
             return (
               <article
-                key={card.title}
+                key={card.key}
                 className={[
                   'innovation-card group reveal-card flex h-full flex-col rounded-2xl border bg-white/90 p-6 shadow-sm backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-300 hover:bg-white sm:p-7',
                   card.border,

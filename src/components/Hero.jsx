@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { HERO_IMAGES } from '../constants/assets'
 
@@ -6,6 +7,7 @@ const FADE_MS = 2000
 const SLIDE_MS = 10000
 
 export default function Hero() {
+  const { t } = useTranslation()
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
@@ -57,26 +59,25 @@ export default function Hero() {
       <div className="safe-px safe-pb relative z-10 mx-auto w-full max-w-7xl py-14 sm:py-16 md:px-6 md:py-20 lg:px-10 lg:py-28 xl:py-32">
         <div className="max-w-full text-left md:max-w-2xl lg:max-w-3xl">
           <h1 className="font-serif text-[clamp(1.5rem,5vw+0.25rem,3.75rem)] leading-[1.2] font-medium tracking-tight text-white sm:leading-[1.15]">
-            You Are Not Alone in Your Mental Health Journey
+            {t('hero.home.title')}
           </h1>
 
           <p className="mt-4 text-[14px] leading-relaxed font-light tracking-wide text-white/90 sm:mt-5 sm:text-[15px] md:mt-6 md:text-base lg:text-[17px]">
-            Oasis Hospital helps you track your wellbeing, understand your emotions, and connect
-            to the right support when you need it.
+            {t('hero.home.subtitle')}
           </p>
 
           <div className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center md:mt-10 md:gap-4">
             <a
-            href="#appointment"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-brand px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition-all duration-200 hover:bg-teal-dark hover:shadow-lg hover:shadow-teal-brand/25 sm:w-auto sm:min-w-[11rem] md:px-10 md:py-4"
+              href="#appointment"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-brand px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition-all duration-200 hover:bg-teal-dark hover:shadow-lg hover:shadow-teal-brand/25 sm:w-auto sm:min-w-[11rem] md:px-10 md:py-4"
             >
-              Get Started
+              {t('common.getStarted')}
             </a>
             <Link
               to="/about"
               className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-white/70 bg-white/5 px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white/15 sm:w-auto sm:min-w-[11rem] md:px-10 md:py-4"
             >
-              Learn More
+              {t('common.learnMore')}
             </Link>
           </div>
         </div>

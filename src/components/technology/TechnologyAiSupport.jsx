@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   LuActivity,
   LuClipboardList,
@@ -7,12 +9,10 @@ import {
 import { useInView } from '../../hooks/useInView'
 import ParticleCanvas from '../ParticleCanvas'
 
-const FEATURES = [
+const FEATURE_CONFIG = [
   {
+    key: 'screening',
     icon: LuClipboardList,
-    title: 'Early Mental Health Screening Support',
-    description:
-      'AI assists in structured mental health screening by supporting standardized questionnaires and identifying early signs of concern.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-brand',
     hoverIcon: 'group-hover:bg-purple-brand group-hover:text-white',
@@ -20,10 +20,8 @@ const FEATURES = [
     shadow: 'shadow-purple-brand/5 hover:shadow-purple-brand/12',
   },
   {
+    key: 'patterns',
     icon: LuActivity,
-    title: 'Behavioral Pattern Detection',
-    description:
-      'The system identifies changes in mood, behavior, sleep, and emotional patterns over time to help clinicians understand patient trends.',
     iconBg: 'bg-teal-brand/10',
     iconColor: 'text-teal-brand',
     hoverIcon: 'group-hover:bg-teal-brand group-hover:text-white',
@@ -31,10 +29,8 @@ const FEATURES = [
     shadow: 'shadow-teal-brand/5 hover:shadow-teal-brand/12',
   },
   {
+    key: 'risk',
     icon: LuTriangleAlert,
-    title: 'Risk Flagging for Clinicians',
-    description:
-      'The system highlights potential risk indicators to help clinicians prioritize follow-ups and interventions where needed.',
     iconBg: 'bg-purple-brand/10',
     iconColor: 'text-purple-dark',
     hoverIcon: 'group-hover:bg-purple-dark group-hover:text-white',
@@ -42,10 +38,8 @@ const FEATURES = [
     shadow: 'shadow-purple-brand/5 hover:shadow-purple-brand/12',
   },
   {
+    key: 'insights',
     icon: LuLayoutDashboard,
-    title: 'Guided Clinical Insights',
-    description:
-      'AI-generated summaries help clinicians quickly understand patient progress, screening results, and behavioral trends.',
     iconBg: 'bg-teal-brand/10',
     iconColor: 'text-teal-brand',
     hoverIcon: 'group-hover:bg-teal-brand group-hover:text-white',
@@ -68,8 +62,19 @@ function AccentIcon() {
 }
 
 export default function TechnologyAiSupport() {
+  const { t } = useTranslation()
   const [sectionRef, headerInView] = useInView({ threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
   const [cardsRef, cardsInView] = useInView({ threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+
+  const features = useMemo(
+    () =>
+      FEATURE_CONFIG.map((feature) => ({
+        ...feature,
+        title: t(`technology.aiSupport.cards.${feature.key}.title`),
+        description: t(`technology.aiSupport.cards.${feature.key}.description`),
+      })),
+    [t],
+  )
 
   return (
     <section
@@ -89,7 +94,7 @@ export default function TechnologyAiSupport() {
             style={{ '--reveal-delay': '60ms' }}
           >
             <AccentIcon />
-            AI-Assisted Clinical Support
+            {t('technology.aiSupport.title')}
           </h2>
 
           <div
@@ -107,8 +112,7 @@ export default function TechnologyAiSupport() {
               aria-hidden="true"
             />
             <p className="text-[14px] leading-relaxed text-neutral-600 sm:text-[15px] md:text-base">
-              AI tools are used to support clinicians by identifying patterns, improving screening
-              accuracy, and enhancing decision-making in mental health care.
+              {t('technology.aiSupport.subtitle')}
             </p>
           </div>
 
@@ -126,12 +130,12 @@ export default function TechnologyAiSupport() {
           ref={cardsRef}
           className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:gap-6"
         >
-          {FEATURES.map((feature, index) => {
+          {features.map((feature, index) => {
             const Icon = feature.icon
 
             return (
               <article
-                key={feature.title}
+                key={feature.key}
                 className={[
                   'innovation-card group reveal-card flex h-full flex-col rounded-2xl border bg-white/90 p-6 shadow-sm backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-300 hover:bg-white sm:p-7',
                   feature.border,

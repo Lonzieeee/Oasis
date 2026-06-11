@@ -1,25 +1,25 @@
+import { useTranslation } from 'react-i18next'
 import { LuBrain } from 'react-icons/lu'
 import { useTypewriter } from '../../hooks/useTypewriter'
 import { useInView } from '../../hooks/useInView'
 import RisingCircleField from '../RisingCircleField'
 
-const TITLE = 'Core Clinical Principle'
-
-const BODY =
-  'Technology in this system is designed to support, not replace, clinical decision-making. All AI-assisted insights and digital health tools are intended to enhance the ability of qualified healthcare professionals to deliver safe, accurate, and patient-centered mental health care. All assessments, recommendations, and care decisions remain under the supervision of trained clinicians.'
-
 export default function TechnologyCorePrinciple() {
+  const { t } = useTranslation()
   const [sectionRef, inView] = useInView({ threshold: 0.2, rootMargin: '0px 0px -8% 0px' })
 
-  const typedTitle = useTypewriter(TITLE, { enabled: inView, speed: 55, delay: 200 })
-  const typedBody = useTypewriter(BODY, {
-    enabled: inView && typedTitle.length === TITLE.length,
+  const title = t('technology.corePrinciple.title')
+  const body = t('technology.corePrinciple.body')
+
+  const typedTitle = useTypewriter(title, { enabled: inView, speed: 55, delay: 200 })
+  const typedBody = useTypewriter(body, {
+    enabled: inView && typedTitle.length === title.length,
     speed: 18,
     delay: 400,
   })
 
-  const titleComplete = typedTitle.length === TITLE.length
-  const bodyComplete = typedBody.length === BODY.length
+  const titleComplete = typedTitle.length === title.length
+  const bodyComplete = typedBody.length === body.length
 
   return (
     <section
@@ -41,7 +41,7 @@ export default function TechnologyCorePrinciple() {
 
         <h2 className="font-serif text-[clamp(1.75rem,3.5vw+0.5rem,2.75rem)] leading-tight font-medium text-white">
           <span aria-hidden="true">{typedTitle}</span>
-          <span className="sr-only">{TITLE}</span>
+          <span className="sr-only">{title}</span>
           {!titleComplete && (
             <span className="typewriter-cursor ml-0.5 inline-block h-[0.9em] w-0.5 align-middle bg-teal-brand" />
           )}
@@ -49,7 +49,7 @@ export default function TechnologyCorePrinciple() {
 
         <p className="mt-6 min-h-[8.5rem] text-[15px] leading-relaxed text-neutral-200 sm:mt-8 sm:text-base md:text-[17px] md:leading-relaxed">
           <span aria-hidden="true">{typedBody}</span>
-          <span className="sr-only">{BODY}</span>
+          <span className="sr-only">{body}</span>
           {titleComplete && !bodyComplete && (
             <span className="typewriter-cursor ml-0.5 inline-block h-[1em] w-0.5 align-middle bg-teal-brand" />
           )}

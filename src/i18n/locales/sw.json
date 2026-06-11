@@ -1,0 +1,354 @@
+{
+  "nav": {
+    "home": "Nyumbani",
+    "about": "Kuhusu",
+    "technology": "Teknolojia",
+    "contact": "Wasiliana",
+    "bookAppointment": "Weka Miadi",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "mainNav": "Urambazaji mkuu"
+  },
+  "common": {
+    "learnMore": "Jifunze Zaidi",
+    "getStarted": "Anza Sasa",
+    "contactHospital": "Wasiliana na Hospitali",
+    "logoAlt": "Oasis Mental"
+  },
+  "hero": {
+    "home": {
+      "title": "Huko Peke Yako Katika Safari Yako ya Afya ya Akili",
+      "subtitle": "Hospitali ya Oasis inakusaidia kufuatilia ustawi wako, kuelewa hisia zako, na kuunganishwa na msaada unaofaa unapouhitaji."
+    },
+    "about": {
+      "eyebrow": "Kuhusu Hospitali ya Oasis",
+      "title": "Dhamira Yetu kwa Huduma za Afya ya Akili",
+      "subtitle": "Sisi ni mfumo wa huduma za afya unaojitolea kuboresha upatikanaji wa huduma za afya ya akili kupitia uchunguzi wa mapema, msaada wa jamii, na huduma zinazoongozwa na wataalamu wa afya."
+    }
+  },
+  "footer": {
+    "description": "Tunasaidia huduma za afya ya akili zinazopatikana kupitia uchunguzi wa mapema, ufuatiliaji wa ustawi, msaada unaongozwa na wataalamu, na huduma za jamii.",
+    "quickLinks": "Viungo vya Haraka",
+    "aboutUs": "Kuhusu Sisi",
+    "services": "Huduma",
+    "requestAppointment": "Omba Miadi",
+    "contactSupport": "Mawasiliano na Msaada",
+    "location": "Kisii, Kenya",
+    "rights": "Oasis Healthcare Group. Haki zote zimehifadhiwa.",
+    "tagline": "Usiri • Upatikanaji • Huduma ya Huruma"
+  },
+  "contact": {
+    "title": "Wasiliana Nasi",
+    "subtitle": "Wasiliana na timu yetu ya huduma kwa miadi, maswali, au msaada kuhusu huduma za afya ya akili. Tuko hapa kukusaidia kupata huduma ya huruma inayoongozwa na wataalamu.",
+    "imageAlt": "Mtaalamu wa afya katika Hospitali ya Oasis",
+    "nameLabel": "Jina lako",
+    "namePlaceholder": "Weka jina lako",
+    "emailLabel": "Barua pepe",
+    "emailPlaceholder": "Weka barua pepe halali",
+    "phoneLabel": "Nambari ya simu",
+    "phonePlaceholder": "Nambari ya simu",
+    "messageLabel": "Ujumbe wako",
+    "messagePlaceholder": "Weka ujumbe wako",
+    "sendMessage": "Tuma Ujumbe",
+    "formError": "Tafadhali sahihisha sehemu zilizoangaziwa kabla ya kutuma ujumbe wako.",
+    "successTitle": "Ujumbe umepokelewa",
+    "successMessage": "Asante kwa kuwasiliana na Oasis Healthcare Group. Mwanachama wa timu yetu atakujibu haraka iwezekanavyo.",
+    "errors": {
+      "nameRequired": "Jina linahitajika.",
+      "nameMin": "Weka angalau herufi 2.",
+      "emailRequired": "Barua pepe inahitajika.",
+      "emailInvalid": "Weka barua pepe halali.",
+      "phoneInvalid": "Weka nambari ya simu halali.",
+      "messageRequired": "Ujumbe unahitajika.",
+      "messageMin": "Ujumbe lazima uwe na angalau herufi 10."
+    }
+  },
+  "language": {
+    "select": "Chagua lugha",
+    "comingSoon": "Tafsiri kamili inakuja hivi karibuni — inaonyesha Kiingereza kwa sasa.",
+    "previewTitle": "Unaangalia {{language}}",
+    "previewBanner": "Umechagua {{language}}. Tafsiri kamili bado haipatikani — maudhui yanaonyeshwa kwa Kiingereza.",
+    "switchToEnglish": "Kiingereza",
+    "switchToSwahili": "Kiswahili",
+    "dismiss": "Funga taarifa",
+    "soon": "Soon"
+  },
+  "services": {
+    "title": "Tunachotoa",
+    "subtitle": "Mfumo wa kina wa kidijitali wa afya ya akili ulioundwa kwa wagonjwa, wataalamu wa afya, na watoa huduma za afya.",
+    "items": {
+      "screening": {
+        "title": "Uchunguzi wa Mapema wa Afya ya Akili",
+        "description": "Gundua hatari za afya ya akili mapema kwa kutumia zana za tathmini zilizowekwa viwango kama PHQ-9 na GAD-7 — kusaidia kutambua changamoto kabla hazijazidi na kukuongoza kuelekea msaada unaofaa kwa wakati."
+      },
+      "mood": {
+        "title": "Ufuatiliaji wa Hali ya Hisia na Ustawi",
+        "description": "Fuatilia hali ya hisia ya kila siku, kiwango cha msongo, na ustaji wa kihisia kwa muda kwa ukaguzi rahisi unaofichua mifumo na kukusaidia kuelewa safari yako ya afya ya akili."
+      },
+      "ai": {
+        "title": "Msaada Unaosaidiwa na AI",
+        "description": "Pokea msaada wa kihisia unaongozwa na maarifa ya kibinafsi kulingana na maelezo yako — unapatikana wakati wowote kukusaidia kutafakari, kukabiliana, na kudumisha mwendo kati ya vipindi."
+      },
+      "clinician": {
+        "title": "Dashibodi ya Mtaalamu wa Afya",
+        "description": "Wawezesha watoa huduma za afya kufuatilia maendeleo ya mgonjwa, viwango vya hatari, na matokeo ya uchunguzi katika mwonekano mmoja salama — ili timu za huduma ziweze kujibu kwa uangalifu na kwa ushirikiano."
+      },
+      "analytics": {
+        "title": "Maendeleo na Uchanganuzi",
+        "description": "Onyesha mienendo ya afya ya akili na maboresho kwa muda kwa chati na muhtasari wazi unaobadilisha data yako ya ustawi kuwa maarifa yenye maana na yanayoweza kutekelezwa."
+      },
+      "accessible": {
+        "title": "Huduma ya Kidijitali Inayopatikana",
+        "description": "Rahisi kutumia kwenye simu, rahisi, na iliyoundwa kwa jamii na lugha mbalimbali — ikileta msaada wa ubora wa afya ya akili kwa kila mtu, popote walipo."
+      }
+    }
+  },
+  "careDelivery": {
+    "title": "Jinsi Huduma Inavyotolewa",
+    "subtitle": "Tunatoa huduma za afya ya akili kupitia huduma za hospitali, ufikiaji wa jamii, na msaada wa kidijitali, tukihakikisha upatikanaji kwa watu wote katika lugha yao ya ndani wanayopendelea.",
+    "tablistLabel": "Njia za utoaji huduma",
+    "pathways": {
+      "hospital": {
+        "tabTitle": "Huduma ya Hospitali",
+        "tagline": "Huduma Hospitalini.",
+        "title": "Huduma ya Afya ya Akili Ana kwa Ana Hospitalini",
+        "imageAlt": "Timu ya kliniki inayotoa huduma ya afya ya akili hospitalini",
+        "description": "Wagonjwa hupokea msaada wa moja kwa moja wa afya ya akili hospitalini kupitia mashauriano, tathmini, vipindi vya tiba, na ufuatiliaji na wataalamu wa afya waliohitimu.",
+        "features": [
+          "Mashauriano ana kwa ana",
+          "Tathmini za kliniki",
+          "Vipindi vya tiba",
+          "Ufuatiliaji ulio na mpangilio"
+        ]
+      },
+      "community": {
+        "tabTitle": "Huduma ya Jamii",
+        "tagline": "Huduma Katika Jamii.",
+        "title": "Msaada wa Afya ya Akili wa Jamii",
+        "imageAlt": "Kikundi cha jamii kinachopokea msaada wa afya ya akili",
+        "description": "Tunaeneza huduma za afya ya akili katika jamii za ndani kupitia programu za ufikiaji, uchunguzi, na juhudi za uhamasishaji kusaidia utambuzi wa mapema na huduma.",
+        "features": [
+          "Matukio ya uchunguzi ya jamii",
+          "Programu za ufikiaji za ndani",
+          "Ushirikiano na wafanyakazi wa afya",
+          "Msaada wa uingiliaji wa mapema"
+        ]
+      },
+      "digital": {
+        "tabTitle": "Huduma ya Kidijitali",
+        "tagline": "Huduma Zaidi ya Kuta.",
+        "title": "Msaada wa Afya ya Akili wa Kidijitali",
+        "imageAlt": "Msaada wa afya ya akili wa kidijitali na huduma ya mbali",
+        "description": "Kwa upatikanaji na uendelezaji wa huduma, tunatoa zana za kidijitali na chaguo za msaada wa mbali ikiwa ni pamoja na mashauriano mtandaoni na ufuatiliaji inapohitajika.",
+        "features": [
+          "Mashauriano mtandaoni (inapohitajika)",
+          "Ufuatiliaji wa mbali",
+          "Zana za uchunguzi za kidijitali",
+          "Msaada wa ufuatiliaji endelevu"
+        ]
+      }
+    }
+  },
+  "book": {
+    "title": "Omba Msaada wa Afya ya Akili",
+    "subtitle": "Iwe unahitaji tathmini ya afya ya akili, kipindi cha ushauri nasaha, mashauriano ya ufuatiliaji, au msaada wa ustawi, timu yetu ya huduma iko tayari kukuongoza katika hatua zinazofuata.",
+    "steps": {
+      "submit": {
+        "title": "Wasilisha Ombi",
+        "description": "Jaza fomu ya kuomba miadi."
+      },
+      "review": {
+        "title": "Ukaguzi wa Timu ya Huduma",
+        "description": "Timu yetu inakagua ombi lako na kutambua njia sahihi zaidi ya msaada."
+      },
+      "confirm": {
+        "title": "Uthibitisho wa Miadi",
+        "description": "Utawasiliana nawe na maelezo ya miadi na hatua zinazofuata."
+      }
+    },
+    "languageCard": {
+      "title": "Upatikanaji wa Lugha",
+      "description": "Msaada unapatikana kwa Kiingereza, Kiswahili, na lugha nyingine za ndani inapowezekana ili kuhakikisha mawasiliano bora na uzoefu wa huduma unaofaa."
+    },
+    "success": {
+      "title": "Ombi limepokelewa.",
+      "message": "Asante kwa kuwasiliana nasi. Timu yetu ya huduma itakagua ombi lako na kuwasiliana nawe na maelezo ya miadi na hatua zinazofuata."
+    },
+    "formError": "Tafadhali jaza sehemu zinazohitajika hapa chini.",
+    "formErrorCount_one": "Sehemu {{count}} inahitaji umakini wako.",
+    "formErrorCount_other": "Sehemu {{count}} zinahitaji umakini wako.",
+    "stepLabel": "Hatua {{step}}",
+    "sections": {
+      "personalInformation": "Taarifa za Kibinafsi",
+      "serviceRequired": "Huduma Inayohitajika",
+      "appointmentPreferences": "Mapendeleo ya Miadi",
+      "additionalInformation": "Taarifa Zaidi"
+    },
+    "fields": {
+      "fullName": "Jina Kamili",
+      "phone": "Nambari ya Simu",
+      "email": "Barua Pepe",
+      "emailOptional": "(si lazima)",
+      "service": "Huduma",
+      "appointmentMode": "Njia ya Miadi",
+      "preferredDate": "Tarehe Unayopendelea",
+      "preferredTime": "Muda Unayopendelea",
+      "notes": "Maelezo",
+      "notesOptional": "(si lazima)"
+    },
+    "placeholders": {
+      "fullName": "Jina lako kamili",
+      "phone": "+254 ...",
+      "email": "wewe@mfano.com",
+      "selectService": "Chagua huduma",
+      "selectMode": "Chagua njia",
+      "notes": "Eleza kwa ufupi jinsi tunavyoweza kukusaidia."
+    },
+    "serviceTypes": {
+      "screening": "Uchunguzi wa Afya ya Akili",
+      "counselling": "Kipindi cha Ushauri Nasaha",
+      "followUp": "Mashauriano ya Ufuatiliaji",
+      "family": "Kipindi cha Msaada wa Familia",
+      "other": "Nyingine"
+    },
+    "careModes": {
+      "inPerson": "Ana kwa ana",
+      "online": "Mtandaoni",
+      "either": "Yoyote"
+    },
+    "errors": {
+      "fullNameRequired": "Jina kamili linahitajika.",
+      "phoneRequired": "Nambari ya simu inahitajika.",
+      "phoneInvalid": "Weka nambari ya simu halali.",
+      "emailInvalid": "Weka barua pepe halali.",
+      "serviceTypeRequired": "Tafadhali chagua huduma.",
+      "careModeRequired": "Tafadhali chagua jinsi ungependa kuhudumiwa.",
+      "preferredDateRequired": "Tarehe unayopendelea inahitajika.",
+      "preferredTimeRequired": "Muda unayopendelea unahitajika."
+    },
+    "submitButton": "Wasiliana na Timu Yetu ya Huduma"
+  },
+  "about": {
+    "overview": {
+      "title": "Muhtasari wa Hospitali na Shirika",
+      "imageAlt": "Eneo la mashauriano ya huduma za afya na vifaa vya matibabu",
+      "paragraphs": [
+        "Sisi ni sehemu ya mfumo wa huduma za afya unaolenga kutoa huduma za afya ya akili zinazopatikana na zilizounganishwa katika mazingira ya hospitali, jamii, na huduma za kidijitali.",
+        "Huduma zetu zinatolewa na wataalamu wa afya waliohitimu, zikisaidiwa na michakato ya kliniki iliyopangwa na mbinu za afya ya akili zinazotegemea ushahidi.",
+        "Mfumo huu umeundwa kuimarisha utambuzi wa mapema, kuboresha uendelezaji wa huduma, na kuhakikisha watu binafsi wanapata msaada unaofaa katika viwango tofauti vya mahitaji.",
+        "Tunaunganisha huduma za afya za ana kwa ana za jadi na zana za kidijitali ili kuboresha upatikanaji, ufuatiliaji, na kusaidia maamuzi bora ya kliniki."
+      ],
+      "cards": {
+        "who": {
+          "title": "Sisi Ni Nani",
+          "description": "Mfumo wa huduma za afya unaotoa huduma zilizounganishwa za afya ya akili kupitia wataalamu waliofunzwa na huduma ya kliniki iliyopangwa."
+        },
+        "purpose": {
+          "title": "Dhamira Yetu",
+          "description": "Kuboresha upatikanaji wa huduma za afya ya akili kupitia utambuzi wa mapema, msaada endelevu, na huduma za jamii."
+        },
+        "model": {
+          "title": "Mfano wa Huduma",
+          "description": "Mfumo wa mchanganyiko unaounganisha huduma za hospitali, ufikiaji wa jamii, na zana za afya za kidijitali."
+        }
+      }
+    },
+    "missionVision": {
+      "title": "Maono na Dhamira Yetu",
+      "imageAlt": "Mtaalamu wa afya anayetoa huduma ya huruma ya afya ya akili",
+      "pillars": {
+        "mission": {
+          "title": "Dhamira",
+          "description": "Kuboresha upatikanaji wa huduma bora za afya ya akili kupitia uchunguzi wa mapema, ufuatiliaji endelevu wa ustawi, msaada wa jamii, na huduma zinazoongozwa na wataalamu wa afya zilizoimarishwa na ubunifu wa kidijitali ili kutoa huduma inayojibu na inayolenga mgonjwa."
+        },
+        "vision": {
+          "title": "Maono",
+          "description": "Tunaona huduma ya afya ya akili inayopatikana na inayojumuisha kila mtu, ikiwa ni pamoja na watu wanaoelewa lugha za ndani pekee, ikichochea mabadiliko ya kikanda kupitia ubunifu, teknolojia, na ubora wa kliniki."
+        },
+        "goals": {
+          "title": "Malengo",
+          "description": "Tunalenga kuunganisha huduma za hospitali, jamii, na kidijitali katika mfumo mmoja unaoweza kupanuka, tukitumia maarifa yanayotokana na data kuboresha matokeo ya huduma za afya. Kupitia msaada wa lugha nyingi na upatikanaji wa simu za mkononi, tunataka kupanua huduma za afya ya akili katika kanda na kufikia jamii zisizohudumiwa kwa kujiamini."
+        }
+      }
+    },
+    "stats": {
+      "people": "Watu Waliotumikiwa",
+      "facilities": "Vituo vya Huduma za Afya",
+      "pathways": "Njia za Huduma"
+    },
+    "innovation": {
+      "title": "Kuendeleza Huduma za Afya Kupitia Ubunifu",
+      "subtitle": "Tumejitolea kuendeleza huduma za afya ya akili kupitia ubunifu unaounganisha utaalamu wa kliniki, ushiriki wa jamii, na teknolojia za afya za kidijitali. Lengo letu ni kuimarisha mifumo ya huduma za afya inayoweza kupanuka, inayopatikana, na inayoweza kukabiliana na mahitaji yanayobadilika ya afya ya akili katika maeneo mbalimbali.",
+      "cards": {
+        "ai": {
+          "title": "Huduma Inayosaidiwa na AI",
+          "description": "Tunatumia AI kwa uwajibikaji kusaidia uchunguzi wa mapema wa afya ya akili, kufichua maarifa muhimu ya tabia kutoka kwa data ya wagonjwa, na kuwapa wataalamu wa afya msaada wazi wa maamuzi ili timu za huduma ziweze kujibu mapema na kwa kujiamini zaidi, bila kuchukua nafasi ya uamuzi wa binadamu."
+        },
+        "integrated": {
+          "title": "Mifumo Iliyounganishwa ya Huduma za Afya",
+          "description": "Mfano wetu unaunganisha huduma za hospitali, ufikiaji wa jamii, na zana za afya za kidijitali katika mfumo mmoja ulio ratibiwa, ukiunda safari ya mgonjwa iliyounganishwa na uendelezaji imara wa huduma katika kila hatua."
+        },
+        "data": {
+          "title": "Afya ya Akili Inayoongozwa na Data",
+          "description": "Data iliyopangwa inatusaidia kufuatilia maendeleo ya wagonjwa kwa muda, kuboresha matokeo, kusaidia maamuzi ya kliniki, na kutambua hatari mapema, ikibadilisha taarifa za ustawi kuwa maarifa yanayoweza kutekelezwa kwa wagonjwa na timu za huduma."
+        }
+      }
+    }
+  },
+  "technology": {
+    "hero": {
+      "eyebrow": "Teknolojia",
+      "title": "Afya ya Kidijitali na Ubunifu",
+      "subtitle": "Tunaunganisha utaalamu wa huduma za afya na mifumo ya kidijitali inayosaidiwa na AI ili kuimarisha utoaji wa huduma za afya ya akili kupitia uchunguzi wa mapema, ufuatiliaji endelevu, na maamuzi yanayosaidiwa na wataalamu wa afya."
+    },
+    "corePrinciple": {
+      "title": "Kanuni ya Msingi ya Kliniki",
+      "body": "Teknolojia katika mfumo huu imeundwa kusaidia, si kuchukua nafasi ya, maamuzi ya kliniki. Maarifa yote yanayosaidiwa na AI na zana za afya za kidijitali yanalenga kuongeza uwezo wa wataalamu wa afya waliohitimu kutoa huduma salama, sahihi, na inayolenga mgonjwa ya afya ya akili. Tathmini, mapendekezo, na maamuzi yote ya huduma hubaki chini ya usimamizi wa wataalamu wa afya waliofunzwa."
+    },
+    "aiSupport": {
+      "title": "Msaada wa Kliniki Unaosaidiwa na AI",
+      "subtitle": "Zana za AI zinatumika kusaidia wataalamu wa afya kwa kutambua mifumo, kuboresha usahihi wa uchunguzi, na kuimarisha maamuzi katika huduma za afya ya akili.",
+      "cards": {
+        "screening": {
+          "title": "Msaada wa Uchunguzi wa Mapema wa Afya ya Akili",
+          "description": "AI inasaidia katika uchunguzi ulio na mpangilio wa afya ya akili kwa kusaidia dodoso zilizowekwa viwango na kutambua dalili za mapema za changamoto."
+        },
+        "patterns": {
+          "title": "Utambuzi wa Mifumo ya Tabia",
+          "description": "Mfumo hutambua mabadiliko katika hali ya hisia, tabia, usingizi, na mifumo ya kihisia kwa muda ili kusaidia wataalamu wa afya kuelewa mienendo ya wagonjwa."
+        },
+        "risk": {
+          "title": "Kuonyesha Hatari kwa Wataalamu wa Afya",
+          "description": "Mfumo unaonyesha viashiria vinavyoweza kuwa hatari ili kusaidia wataalamu wa afya kuweka kipaumbele ufuatiliaji na uingiliaji kati inapohitajika."
+        },
+        "insights": {
+          "title": "Maarifa ya Kliniki Yanayoongozwa",
+          "description": "Muhtasari unaotengenezwa na AI unawasaidia wataalamu wa afya kuelewa haraka maendeleo ya mgonjwa, matokeo ya uchunguzi, na mienendo ya tabia."
+        }
+      }
+    },
+    "accessible": {
+      "title": "Mifumo ya Afya ya Kidijitali Inayopatikana",
+      "subtitle": "Tunaunda teknolojia ya huduma za afya iliyo rahisi, jumuishi, na inayopatikana katika jamii, lugha, na viwango tofauti vya upatikanaji wa kidijitali.",
+      "cards": {
+        "mobile": {
+          "title": "Upatikanaji wa Simu za Mkononi Kwanza",
+          "description": "Mfumo umeundwa hasa kwa vifaa vya mkononi ili kuhakikisha upatikanaji katika jamii ambazo simu za mkononi ndizo njia kuu ya kufikia huduma."
+        },
+        "connectivity": {
+          "title": "Msaada wa Muunganisho wa Chini",
+          "description": "Jukwaa limeboreshwa kwa mazingira ya bandwidth ya chini ili kuhakikisha matumizi katika maeneo ya vijijini na yenye rasilimali finyu."
+        },
+        "multilingual": {
+          "title": "Msaada wa Lugha Nyingi",
+          "description": "Watumiaji wanaweza kufikia huduma katika lugha nyingi za ndani ili kuboresha uelewa, mawasiliano, na uaminifu katika utoaji wa huduma."
+        }
+      },
+      "banner": {
+        "line1": "Huduma inayopatikana kwa jamii zote",
+        "line2": "Imeundwa kwa upatikanaji wa simu za mkononi kwanza, mazingira ya muunganisho wa chini, na watu wa lugha nyingi.",
+        "line3": "Kwa sababu huduma ya afya ya akili haipaswi kuzuiliwa na eneo au lugha."
+      }
+    }
+  }
+}

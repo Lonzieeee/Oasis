@@ -1,45 +1,50 @@
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { LuHeartHandshake, LuHospital, LuLayers } from 'react-icons/lu'
 import { ABOUT_OVERVIEW_IMAGE } from '../../constants/assets'
 import { useInView } from '../../hooks/useInView'
 import CssParticleField from '../CssParticleField'
 
-const OVERVIEW_PARAGRAPHS = [
-  'We are part of a healthcare system focused on delivering accessible and integrated mental health services across hospital, community, and digital care settings.',
-  'Our services are provided through qualified healthcare professionals, supported by structured clinical processes and evidence-based mental health practices.',
-  'The system is designed to strengthen early detection, improve continuity of care, and ensure that individuals receive appropriate support across different levels of need.',
-  'We combine traditional in-person healthcare services with digital tools to enhance accessibility, improve monitoring, and support better clinical decision-making.',
-]
-
-const CARDS = [
+const CARD_CONFIG = [
   {
+    key: 'who',
     icon: LuHospital,
-    title: 'Who We Are',
-    description:
-      'A healthcare system delivering integrated mental health services through trained professionals and structured clinical care.',
     accent: 'text-purple-brand',
     ring: 'ring-purple-brand/15',
   },
   {
+    key: 'purpose',
     icon: LuHeartHandshake,
-    title: 'Our Purpose',
-    description:
-      'To improve access to mental health services through early detection, continuous support, and community-based care.',
     accent: 'text-teal-brand',
     ring: 'ring-teal-brand/20',
   },
   {
+    key: 'model',
     icon: LuLayers,
-    title: 'Care Model',
-    description:
-      'A hybrid system combining hospital-based care, community outreach, and digital health tools.',
     accent: 'text-purple-dark',
     ring: 'ring-purple-brand/15',
   },
 ]
 
 export default function AboutOverview() {
+  const { t } = useTranslation()
   const [sectionRef, sectionInView] = useInView({ threshold: 0.08, rootMargin: '0px 0px -4% 0px' })
   const [cardsRef, cardsInView] = useInView({ threshold: 0.05, rootMargin: '0px 0px -6% 0px' })
+
+  const paragraphs = useMemo(
+    () => t('about.overview.paragraphs', { returnObjects: true }),
+    [t],
+  )
+
+  const cards = useMemo(
+    () =>
+      CARD_CONFIG.map((card) => ({
+        ...card,
+        title: t(`about.overview.cards.${card.key}.title`),
+        description: t(`about.overview.cards.${card.key}.description`),
+      })),
+    [t],
+  )
 
   return (
     <section
@@ -58,13 +63,13 @@ export default function AboutOverview() {
                 sectionInView ? 'in-view' : '',
               ].join(' ')}
             >
-              Hospital &amp; Organization Overview
+              {t('about.overview.title')}
             </h2>
 
             <div className="space-y-4">
-              {OVERVIEW_PARAGRAPHS.map((paragraph, index) => (
+              {paragraphs.map((paragraph, index) => (
                 <p
-                  key={paragraph.slice(0, 32)}
+                  key={index}
                   className={[
                     'reveal-up text-[14px] leading-relaxed text-neutral-600 sm:text-[15px] md:text-base',
                     sectionInView ? 'in-view' : '',
@@ -95,7 +100,7 @@ export default function AboutOverview() {
           >
             <img
               src={ABOUT_OVERVIEW_IMAGE}
-              alt="Professional healthcare consultation space with medical equipment"
+              alt={t('about.overview.imageAlt')}
               className="h-full w-full object-cover"
               loading="lazy"
             />
@@ -110,12 +115,12 @@ export default function AboutOverview() {
           ref={cardsRef}
           className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-6"
         >
-          {CARDS.map((card, index) => {
+          {cards.map((card, index) => {
             const Icon = card.icon
 
             return (
               <article
-                key={card.title}
+                key={card.key}
                 className={[
                   'about-highlight-card group reveal-card rounded-2xl bg-white/80 p-5 shadow-md shadow-purple-brand/8 ring-1 backdrop-blur-md transition-[box-shadow,background-color] duration-300 hover:bg-white/95 hover:shadow-lg hover:shadow-teal-brand/12 sm:p-6',
                   card.ring,

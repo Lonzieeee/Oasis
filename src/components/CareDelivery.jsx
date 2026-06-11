@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   LuActivity,
   LuCalendarCheck,
@@ -18,79 +19,66 @@ import { useInView } from '../hooks/useInView'
 
 const TAB_INTERVAL_MS = 8000
 
-const PATHWAYS = [
+const PATHWAY_CONFIG = [
   {
     id: 'hospital',
     number: '01',
-    tabTitle: 'Hospital Care',
-    tagline: 'Care at the Hospital.',
-    title: 'In-Person Hospital Care',
     image: CARE_PATHWAY_IMAGES.hospital,
-    imageAlt: 'Clinical team providing hospital-based mental health care',
     activeClass: 'bg-purple-brand border-purple-brand text-white',
     hoverClass: 'hover:bg-purple-brand/8 hover:border-purple-brand/40',
-    description:
-      'Patients receive direct mental health support at the hospital through consultations, assessments, therapy sessions, and follow-up care with qualified clinicians.',
-    features: [
-      { label: 'Face-to-face consultations', icon: LuMessageCircle },
-      { label: 'Clinical assessments', icon: LuClipboardList },
-      { label: 'Therapy sessions', icon: LuStethoscope },
-      { label: 'Structured follow-ups', icon: LuCalendarCheck },
-    ],
+    featureIcons: [LuMessageCircle, LuClipboardList, LuStethoscope, LuCalendarCheck],
   },
   {
     id: 'community',
     number: '02',
-    tabTitle: 'Community Care',
-    tagline: 'Care in the Community.',
-    title: 'Community Mental Health Support',
     image: CARE_PATHWAY_IMAGES.community,
-    imageAlt: 'Community group receiving mental health support',
     activeClass: 'bg-teal-brand border-teal-brand text-white',
     hoverClass: 'hover:bg-teal-brand/10 hover:border-teal-brand/50',
-    description:
-      'We extend mental health services into local communities through outreach programs, screenings, and awareness initiatives to support early identification and care.',
-    features: [
-      { label: 'Community screening events', icon: LuUsers },
-      { label: 'Local outreach programs', icon: LuMapPin },
-      { label: 'Health worker engagement', icon: LuUserCheck },
-      { label: 'Early intervention support', icon: LuShieldCheck },
-    ],
+    featureIcons: [LuUsers, LuMapPin, LuUserCheck, LuShieldCheck],
   },
   {
     id: 'digital',
     number: '03',
-    tabTitle: 'Digital Care',
-    tagline: 'Care Beyond Walls.',
-    title: 'Digital Mental Health Support',
     image: CARE_PATHWAY_IMAGES.digital,
-    imageAlt: 'Digital mental health support and remote care',
     activeClass: 'bg-purple-dark border-purple-dark text-white',
     hoverClass: 'hover:bg-purple-dark/8 hover:border-purple-dark/40',
-    description:
-      'For accessibility and continuity of care, we provide digital tools and remote support options including online consultations and follow-ups where necessary.',
-    features: [
-      { label: 'Online consultations (when needed)', icon: LuVideo },
-      { label: 'Remote follow-ups', icon: LuPhone },
-      { label: 'Digital screening tools', icon: LuTabletSmartphone },
-      { label: 'Continuous monitoring support', icon: LuActivity },
-    ],
+    featureIcons: [LuVideo, LuPhone, LuTabletSmartphone, LuActivity],
   },
 ]
 
 export default function CareDelivery() {
+  const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState('hospital')
   const [sectionRef, inView] = useInView({ threshold: 0.1, rootMargin: '0px 0px -8% 0px' })
   const intervalRef = useRef(null)
 
-  const activePathway = PATHWAYS.find((pathway) => pathway.id === activeTab) ?? PATHWAYS[0]
+  const pathways = useMemo(
+    () =>
+      PATHWAY_CONFIG.map((pathway) => ({
+        ...pathway,
+        tabTitle: t(`careDelivery.pathways.${pathway.id}.tabTitle`),
+        tagline: t(`careDelivery.pathways.${pathway.id}.tagline`),
+        title: t(`careDelivery.pathways.${pathway.id}.title`),
+        imageAlt: t(`careDelivery.pathways.${pathway.id}.imageAlt`),
+        description: t(`careDelivery.pathways.${pathway.id}.description`),
+        features: t(`careDelivery.pathways.${pathway.id}.features`, {
+          returnObjects: true,
+        }).map((label, index) => ({
+          label,
+          icon: pathway.featureIcons[index],
+        })),
+      })),
+    [t],
+  )
+
+  const activePathway = pathways.find((pathway) => pathway.id === activeTab) ?? pathways[0]
 
   const advanceTab = useCallback(() => {
     setActiveTab((current) => {
-      const index = PATHWAYS.findIndex((pathway) => pathway.id === current)
-      return PATHWAYS[(index + 1) % PATHWAYS.length].id
+      const index = pathways.findIndex((pathway) => pathway.id === current)
+      return pathways[(index + 1) % pathways.length].id
     })
-  }, [])
+  }, [pathways])
 
   const selectTab = (id) => {
     setActiveTab(id)
@@ -130,7 +118,7 @@ export default function CareDelivery() {
           className={['reveal-up mx-auto max-w-3xl text-center', inView ? 'in-view' : ''].join(' ')}
         >
           <h2 className="font-serif text-[clamp(1.5rem,3.5vw+0.5rem,2.75rem)] leading-tight font-medium text-purple-brand">
-            How Care Is Delivered
+            {t('careDelivery.title')}
           </h2>
           <p
             className={[
@@ -139,9 +127,7 @@ export default function CareDelivery() {
             ].join(' ')}
             style={{ transitionDelay: '120ms' }}
           >
-            We provide mental health care through hospital services, community outreach, and
-            digital support, ensuring accessibility for all individuals in their preferred local
-            language.
+            {t('careDelivery.subtitle')}
           </p>
         </header>
 
@@ -152,9 +138,9 @@ export default function CareDelivery() {
           <div
             className="grid grid-cols-1 border border-neutral-200/80 sm:grid-cols-3"
             role="tablist"
-            aria-label="Care delivery pathways"
+            aria-label={t('careDelivery.tablistLabel')}
           >
-            {PATHWAYS.map((pathway) => {
+            {pathways.map((pathway) => {
               const isActive = activeTab === pathway.id
 
               return (

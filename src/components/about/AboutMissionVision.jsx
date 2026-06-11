@@ -1,28 +1,24 @@
+import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { LuEye, LuHeartHandshake, LuListChecks } from 'react-icons/lu'
 import { ABOUT_OVERVIEW_IMAGE } from '../../constants/assets'
 import { useInView } from '../../hooks/useInView'
 import BottomParticles from '../BottomParticles'
 
-const PILLARS = [
+const PILLAR_CONFIG = [
   {
+    key: 'mission',
     icon: LuHeartHandshake,
-    title: 'Mission',
-    description:
-      'To improve access to quality mental health care through early screening, continuous wellbeing monitoring, community support, and clinician guided services strengthened by digital innovation to deliver responsive, patientcentered care.',
     accent: 'text-teal-brand',
   },
   {
+    key: 'vision',
     icon: LuEye,
-    title: 'Vision',
-    description:
-      'We envision mental health care that is accessible and inclusive for all including people who understand only local languages driving regional transformation through innovation, technology, and clinical excellence.',
     accent: 'text-purple-brand',
   },
   {
+    key: 'goals',
     icon: LuListChecks,
-    title: 'Goals',
-    description:
-      'We aim to integrate hospital, community, and digital care into one scalable model, using data-driven insights to improve healthcare outcomes. Through multilingual support and mobile-first access, we seek to expand mental health services across the region and reach underserved communities with confidence.',
     accent: 'text-purple-dark',
   },
 ]
@@ -47,7 +43,18 @@ function MissionCircleImage({ className = '', imageClassName = '', alt, inView =
 }
 
 export default function AboutMissionVision() {
+  const { t } = useTranslation()
   const [sectionRef, inView] = useInView({ threshold: 0.1, rootMargin: '0px 0px -4% 0px' })
+
+  const pillars = useMemo(
+    () =>
+      PILLAR_CONFIG.map((pillar) => ({
+        ...pillar,
+        title: t(`about.missionVision.pillars.${pillar.key}.title`),
+        description: t(`about.missionVision.pillars.${pillar.key}.description`),
+      })),
+    [t],
+  )
 
   return (
     <section
@@ -66,16 +73,16 @@ export default function AboutMissionVision() {
             ].join(' ')}
             style={{ '--reveal-delay': '100ms' }}
           >
-            Our Vision &amp; Mission
+            {t('about.missionVision.title')}
           </h2>
 
           <ul className="mt-8 space-y-8 sm:mt-10 sm:space-y-9 md:space-y-10">
-            {PILLARS.map((pillar, index) => {
+            {pillars.map((pillar, index) => {
               const Icon = pillar.icon
               const baseDelay = 180 + index * 160
 
               return (
-                <li key={pillar.title} className="flex items-start gap-4 sm:gap-5">
+                <li key={pillar.key} className="flex items-start gap-4 sm:gap-5">
                   <div
                     className={[
                       'reveal-pillar-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-neutral-200/80 sm:h-12 sm:w-12',

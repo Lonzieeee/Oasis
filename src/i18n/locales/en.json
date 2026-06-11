@@ -1,0 +1,354 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "technology": "Technology",
+    "contact": "Contact",
+    "bookAppointment": "Book Appointment",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "contactHospital": "Contact Hospital",
+    "logoAlt": "Oasis Mental"
+  },
+  "hero": {
+    "home": {
+      "title": "You Are Not Alone in Your Mental Health Journey",
+      "subtitle": "Oasis Hospital helps you track your wellbeing, understand your emotions, and connect to the right support when you need it."
+    },
+    "about": {
+      "eyebrow": "About Oasis Hospital",
+      "title": "Our Commitment to Mental Health Care",
+      "subtitle": "We are a healthcare system dedicated to improving access to mental health services through early screening, community support, and clinician-guided care."
+    }
+  },
+  "footer": {
+    "description": "Supporting accessible mental health care through early screening, continuous wellbeing monitoring, clinician-guided support, and community-based care services.",
+    "quickLinks": "Quick Links",
+    "aboutUs": "About Us",
+    "services": "Services",
+    "requestAppointment": "Request Appointment",
+    "contactSupport": "Contact & Support",
+    "location": "Kisii, Kenya",
+    "rights": "Oasis Healthcare Group. All rights reserved.",
+    "tagline": "Confidentiality • Accessibility • Compassionate Care"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Reach out to our care team for appointments, questions, or support with mental health services. We are here to help you access compassionate, clinician-guided care.",
+    "imageAlt": "Healthcare professional at Oasis Hospital",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Enter your name",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter a valid email address",
+    "phoneLabel": "Telephone number",
+    "phonePlaceholder": "Telephone number",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Enter your message",
+    "sendMessage": "Send Message",
+    "formError": "Please correct the highlighted fields before sending your message.",
+    "successTitle": "Message received",
+    "successMessage": "Thank you for contacting Oasis Healthcare Group. A member of our team will respond as soon as possible.",
+    "errors": {
+      "nameRequired": "Name is required.",
+      "nameMin": "Enter at least 2 characters.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Enter a valid email address.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "messageRequired": "Message is required.",
+      "messageMin": "Message must be at least 10 characters."
+    }
+  },
+  "language": {
+    "select": "Select language",
+    "comingSoon": "Full translation coming soon — showing English for now.",
+    "previewTitle": "Viewing {{language}}",
+    "previewBanner": "You selected {{language}}. Full translation is not available yet — content is shown in English.",
+    "switchToEnglish": "English",
+    "switchToSwahili": "Swahili",
+    "dismiss": "Dismiss notice",
+    "soon": "Soon"
+  },
+  "services": {
+    "title": "What We Offer",
+    "subtitle": "A comprehensive digital mental health system designed for patients, clinicians, and healthcare providers.",
+    "items": {
+      "screening": {
+        "title": "Early Mental Health Screening",
+        "description": "Detect mental health risks early using standardized assessment tools like PHQ-9 and GAD-7 — helping identify concerns before they escalate and guiding you toward timely support."
+      },
+      "mood": {
+        "title": "Mood & Wellbeing Tracking",
+        "description": "Track daily mood, stress levels, and emotional wellbeing over time with simple check-ins that reveal patterns and help you understand your mental health journey."
+      },
+      "ai": {
+        "title": "AI-Assisted Support",
+        "description": "Receive guided emotional support and personalized insights based on your inputs — available anytime to help you reflect, cope, and stay on track between sessions."
+      },
+      "clinician": {
+        "title": "Clinician Dashboard",
+        "description": "Enable healthcare providers to monitor patient progress, risk levels, and screening results in one secure view — so care teams can respond proactively and collaboratively."
+      },
+      "analytics": {
+        "title": "Progress & Analytics",
+        "description": "Visualize mental health trends and improvements over time with clear charts and summaries that turn your wellbeing data into meaningful, actionable insights."
+      },
+      "accessible": {
+        "title": "Accessible Digital Care",
+        "description": "Mobile-friendly, simple, and designed for diverse communities and languages — bringing quality mental health support to everyone, wherever they are."
+      }
+    }
+  },
+  "careDelivery": {
+    "title": "How Care Is Delivered",
+    "subtitle": "We provide mental health care through hospital services, community outreach, and digital support, ensuring accessibility for all individuals in their preferred local language.",
+    "tablistLabel": "Care delivery pathways",
+    "pathways": {
+      "hospital": {
+        "tabTitle": "Hospital Care",
+        "tagline": "Care at the Hospital.",
+        "title": "In-Person Hospital Care",
+        "imageAlt": "Clinical team providing hospital-based mental health care",
+        "description": "Patients receive direct mental health support at the hospital through consultations, assessments, therapy sessions, and follow-up care with qualified clinicians.",
+        "features": [
+          "Face-to-face consultations",
+          "Clinical assessments",
+          "Therapy sessions",
+          "Structured follow-ups"
+        ]
+      },
+      "community": {
+        "tabTitle": "Community Care",
+        "tagline": "Care in the Community.",
+        "title": "Community Mental Health Support",
+        "imageAlt": "Community group receiving mental health support",
+        "description": "We extend mental health services into local communities through outreach programs, screenings, and awareness initiatives to support early identification and care.",
+        "features": [
+          "Community screening events",
+          "Local outreach programs",
+          "Health worker engagement",
+          "Early intervention support"
+        ]
+      },
+      "digital": {
+        "tabTitle": "Digital Care",
+        "tagline": "Care Beyond Walls.",
+        "title": "Digital Mental Health Support",
+        "imageAlt": "Digital mental health support and remote care",
+        "description": "For accessibility and continuity of care, we provide digital tools and remote support options including online consultations and follow-ups where necessary.",
+        "features": [
+          "Online consultations (when needed)",
+          "Remote follow-ups",
+          "Digital screening tools",
+          "Continuous monitoring support"
+        ]
+      }
+    }
+  },
+  "book": {
+    "title": "Request Mental Health Support",
+    "subtitle": "Whether you need a mental health assessment, counselling session, follow-up consultation, or wellbeing support, our care team is available to guide you through the next steps.",
+    "steps": {
+      "submit": {
+        "title": "Submit a Request",
+        "description": "Complete the appointment request form."
+      },
+      "review": {
+        "title": "Care Team Review",
+        "description": "Our team reviews your request and identifies the most appropriate support pathway."
+      },
+      "confirm": {
+        "title": "Appointment Confirmation",
+        "description": "You will be contacted with appointment details and next steps."
+      }
+    },
+    "languageCard": {
+      "title": "Language Accessibility",
+      "description": "Support is available in English, Swahili, and other local languages where possible to ensure effective communication and a comfortable care experience."
+    },
+    "success": {
+      "title": "Request received.",
+      "message": "Thank you for reaching out. Our care team will review your request and contact you with appointment details and next steps."
+    },
+    "formError": "Please complete the required fields below.",
+    "formErrorCount_one": "{{count}} field needs your attention.",
+    "formErrorCount_other": "{{count}} fields need your attention.",
+    "stepLabel": "Step {{step}}",
+    "sections": {
+      "personalInformation": "Personal Information",
+      "serviceRequired": "Service Required",
+      "appointmentPreferences": "Appointment Preferences",
+      "additionalInformation": "Additional Information"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "phone": "Phone Number",
+      "email": "Email",
+      "emailOptional": "(optional)",
+      "service": "Service",
+      "appointmentMode": "Appointment Mode",
+      "preferredDate": "Preferred Date",
+      "preferredTime": "Preferred Time",
+      "notes": "Notes",
+      "notesOptional": "(optional)"
+    },
+    "placeholders": {
+      "fullName": "Your full name",
+      "phone": "+254 ...",
+      "email": "you@example.com",
+      "selectService": "Select a service",
+      "selectMode": "Select mode",
+      "notes": "Briefly describe how we can assist you."
+    },
+    "serviceTypes": {
+      "screening": "Mental Health Screening",
+      "counselling": "Counselling Session",
+      "followUp": "Follow-up Consultation",
+      "family": "Family Support Session",
+      "other": "Other"
+    },
+    "careModes": {
+      "inPerson": "In-person",
+      "online": "Online",
+      "either": "Either"
+    },
+    "errors": {
+      "fullNameRequired": "Full name is required.",
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "emailInvalid": "Enter a valid email address.",
+      "serviceTypeRequired": "Please select a service.",
+      "careModeRequired": "Please choose how you would like to be seen.",
+      "preferredDateRequired": "Preferred date is required.",
+      "preferredTimeRequired": "Preferred time is required."
+    },
+    "submitButton": "Connect With Our Care Team"
+  },
+  "about": {
+    "overview": {
+      "title": "Hospital & Organization Overview",
+      "imageAlt": "Professional healthcare consultation space with medical equipment",
+      "paragraphs": [
+        "We are part of a healthcare system focused on delivering accessible and integrated mental health services across hospital, community, and digital care settings.",
+        "Our services are provided through qualified healthcare professionals, supported by structured clinical processes and evidence-based mental health practices.",
+        "The system is designed to strengthen early detection, improve continuity of care, and ensure that individuals receive appropriate support across different levels of need.",
+        "We combine traditional in-person healthcare services with digital tools to enhance accessibility, improve monitoring, and support better clinical decision-making."
+      ],
+      "cards": {
+        "who": {
+          "title": "Who We Are",
+          "description": "A healthcare system delivering integrated mental health services through trained professionals and structured clinical care."
+        },
+        "purpose": {
+          "title": "Our Purpose",
+          "description": "To improve access to mental health services through early detection, continuous support, and community-based care."
+        },
+        "model": {
+          "title": "Care Model",
+          "description": "A hybrid system combining hospital-based care, community outreach, and digital health tools."
+        }
+      }
+    },
+    "missionVision": {
+      "title": "Our Vision & Mission",
+      "imageAlt": "Healthcare professional providing compassionate mental health care",
+      "pillars": {
+        "mission": {
+          "title": "Mission",
+          "description": "To improve access to quality mental health care through early screening, continuous wellbeing monitoring, community support, and clinician guided services strengthened by digital innovation to deliver responsive, patientcentered care."
+        },
+        "vision": {
+          "title": "Vision",
+          "description": "We envision mental health care that is accessible and inclusive for all including people who understand only local languages driving regional transformation through innovation, technology, and clinical excellence."
+        },
+        "goals": {
+          "title": "Goals",
+          "description": "We aim to integrate hospital, community, and digital care into one scalable model, using data-driven insights to improve healthcare outcomes. Through multilingual support and mobile-first access, we seek to expand mental health services across the region and reach underserved communities with confidence."
+        }
+      }
+    },
+    "stats": {
+      "people": "People Served",
+      "facilities": "Healthcare Facilities",
+      "pathways": "Care Pathways"
+    },
+    "innovation": {
+      "title": "Advancing Healthcare Through Innovation",
+      "subtitle": "We are committed to advancing mental health care through innovation that integrates clinical expertise, community engagement, and digital health technologies. Our goal is to strengthen healthcare systems that are scalable, accessible, and capable of addressing evolving mental health needs across regions.",
+      "cards": {
+        "ai": {
+          "title": "AI-Enabled Care",
+          "description": "We use responsible AI to support early mental health screening, surface meaningful behavioral insights from patient data, and give clinicians clearer decision support so care teams can respond sooner and with greater confidence, without replacing human judgment."
+        },
+        "integrated": {
+          "title": "Integrated Healthcare Systems",
+          "description": "Our model connects hospital based care, community outreach, and digital health tools into one coordinated system creating a unified patient journey and stronger continuity of care across every touchpoint."
+        },
+        "data": {
+          "title": "Data-Driven Mental Health",
+          "description": "Structured data helps us monitor patient progress over time, improve outcomes, support clinical decisions, and identify risk early turning wellbeing information into actionable insight for patients and care teams alike."
+        }
+      }
+    }
+  },
+  "technology": {
+    "hero": {
+      "eyebrow": "Technology",
+      "title": "Digital Health & Innovation",
+      "subtitle": "We combine healthcare expertise with AI-assisted digital systems to strengthen mental health care delivery through early screening, continuous monitoring, and clinician-supported decision-making."
+    },
+    "corePrinciple": {
+      "title": "Core Clinical Principle",
+      "body": "Technology in this system is designed to support, not replace, clinical decision-making. All AI-assisted insights and digital health tools are intended to enhance the ability of qualified healthcare professionals to deliver safe, accurate, and patient-centered mental health care. All assessments, recommendations, and care decisions remain under the supervision of trained clinicians."
+    },
+    "aiSupport": {
+      "title": "AI-Assisted Clinical Support",
+      "subtitle": "AI tools are used to support clinicians by identifying patterns, improving screening accuracy, and enhancing decision-making in mental health care.",
+      "cards": {
+        "screening": {
+          "title": "Early Mental Health Screening Support",
+          "description": "AI assists in structured mental health screening by supporting standardized questionnaires and identifying early signs of concern."
+        },
+        "patterns": {
+          "title": "Behavioral Pattern Detection",
+          "description": "The system identifies changes in mood, behavior, sleep, and emotional patterns over time to help clinicians understand patient trends."
+        },
+        "risk": {
+          "title": "Risk Flagging for Clinicians",
+          "description": "The system highlights potential risk indicators to help clinicians prioritize follow-ups and interventions where needed."
+        },
+        "insights": {
+          "title": "Guided Clinical Insights",
+          "description": "AI-generated summaries help clinicians quickly understand patient progress, screening results, and behavioral trends."
+        }
+      }
+    },
+    "accessible": {
+      "title": "Accessible Digital Health Systems",
+      "subtitle": "We design healthcare technology that is simple, inclusive, and accessible across different communities, languages, and levels of digital access.",
+      "cards": {
+        "mobile": {
+          "title": "Mobile-First Access",
+          "description": "The system is designed primarily for mobile devices to ensure accessibility in communities where smartphones are the main access point."
+        },
+        "connectivity": {
+          "title": "Low Connectivity Support",
+          "description": "The platform is optimized for low-bandwidth environments to ensure usability in rural and resource-limited settings."
+        },
+        "multilingual": {
+          "title": "Multilingual Support",
+          "description": "Users can access services in multiple local languages to improve understanding, communication, and trust in care delivery."
+        }
+      },
+      "banner": {
+        "line1": "Accessible care for all communities",
+        "line2": "Designed for mobile-first access, low connectivity environments, and multilingual populations.",
+        "line3": "Because mental health care should not be limited by location or language."
+      }
+    }
+  }
+}

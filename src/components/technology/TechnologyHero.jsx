@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import { TECHNOLOGY_HERO_IMAGE } from '../../constants/assets'
 import { useMountReveal } from '../../hooks/useMountReveal'
 
 export default function TechnologyHero() {
+  const { t } = useTranslation()
   const ready = useMountReveal()
 
   const scrollToContent = (event) => {
@@ -49,7 +51,7 @@ export default function TechnologyHero() {
             ].join(' ')}
             style={{ transitionDelay: '120ms' }}
           >
-            Technology
+            {t('technology.hero.eyebrow')}
           </p>
 
           <h1
@@ -59,7 +61,7 @@ export default function TechnologyHero() {
             ].join(' ')}
             style={{ transitionDelay: '220ms' }}
           >
-            Digital Health &amp; Innovation
+            {t('technology.hero.title')}
           </h1>
 
           <p
@@ -69,9 +71,7 @@ export default function TechnologyHero() {
             ].join(' ')}
             style={{ transitionDelay: '360ms' }}
           >
-            We combine healthcare expertise with AI-assisted digital systems to strengthen mental
-            health care delivery through early screening, continuous monitoring, and
-            clinician-supported decision-making.
+            {t('technology.hero.subtitle')}
           </p>
 
           <div
@@ -86,7 +86,7 @@ export default function TechnologyHero() {
               onClick={scrollToContent}
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal-brand px-8 py-3.5 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition-all duration-200 hover:bg-teal-dark hover:shadow-lg hover:shadow-teal-brand/25 md:px-10 md:py-4"
             >
-              Learn More
+              {t('common.learnMore')}
             </a>
           </div>
         </div>

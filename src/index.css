@@ -533,3 +533,19 @@
     transition: none !important;
   }
 }
+
+@keyframes language-notice-enter {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.language-notice-popup {
+  animation: language-notice-enter 0.28s ease-out;
+}

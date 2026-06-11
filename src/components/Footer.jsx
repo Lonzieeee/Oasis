@@ -1,17 +1,21 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { LuMail, LuMapPin, LuPhone } from 'react-icons/lu'
 import { LOGO_URL } from '../constants/assets'
 
 const QUICK_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/#services' },
-  { label: 'Contact', to: '/contact' },
-  { label: 'Technology', to: '/technology' },
-  { label: 'Request Appointment', to: '/#appointment' },
+  { labelKey: 'nav.home', to: '/' },
+  { labelKey: 'footer.aboutUs', to: '/about' },
+  { labelKey: 'footer.services', to: '/#services' },
+  { labelKey: 'nav.contact', to: '/contact' },
+  { labelKey: 'nav.technology', to: '/technology' },
+  { labelKey: 'footer.requestAppointment', to: '/#appointment' },
 ]
 
 export default function Footer() {
+  const { t } = useTranslation()
+  const year = new Date().getFullYear()
+
   return (
     <footer className="border-t border-neutral-200/80 bg-[#fafafa]">
       <div className="safe-px safe-pb mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 md:px-6 lg:px-10">
@@ -20,7 +24,7 @@ export default function Footer() {
             <Link to="/" className="inline-flex items-center">
               <img
                 src={LOGO_URL}
-                alt="Oasis Healthcare Group"
+                alt={t('common.logoAlt')}
                 className="h-9 w-auto sm:h-10"
                 width={150}
                 height={40}
@@ -28,24 +32,23 @@ export default function Footer() {
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-neutral-600">
-              Supporting accessible mental health care through early screening, continuous wellbeing
-              monitoring, clinician-guided support, and community-based care services.
+              {t('footer.description')}
             </p>
           </div>
 
-          <nav aria-label="Footer quick links">
+          <nav aria-label={t('footer.quickLinks')}>
             <h3 className="mb-4 text-[11px] font-semibold tracking-[0.14em] text-purple-brand uppercase">
-              Quick Links
+              {t('footer.quickLinks')}
             </h3>
 
             <ul className="space-y-2.5">
               {QUICK_LINKS.map((link) => (
-                <li key={link.label}>
+                <li key={link.labelKey}>
                   <Link
                     to={link.to}
                     className="text-sm text-neutral-600 transition-colors duration-200 hover:text-purple-brand"
                   >
-                    {link.label}
+                    {t(link.labelKey)}
                   </Link>
                 </li>
               ))}
@@ -54,13 +57,13 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-4 text-[11px] font-semibold tracking-[0.14em] text-purple-brand uppercase">
-              Contact &amp; Support
+              {t('footer.contactSupport')}
             </h3>
 
             <ul className="space-y-3 text-sm text-neutral-600">
               <li className="flex items-start gap-2.5">
                 <LuMapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-brand" aria-hidden="true" />
-                <span>Kisii, Kenya</span>
+                <span>{t('footer.location')}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <LuMail className="mt-0.5 h-4 w-4 shrink-0 text-teal-brand" aria-hidden="true" />
@@ -85,10 +88,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-neutral-200 pt-6 text-center text-xs text-neutral-500 sm:mt-12 sm:flex-row sm:text-left">
-          <p>&copy; {new Date().getFullYear()} Oasis Healthcare Group. All rights reserved.</p>
-          <p className="tracking-wide text-neutral-400">
-            Confidentiality &bull; Accessibility &bull; Compassionate Care
+          <p>
+            &copy; {year} {t('footer.rights')}
           </p>
+          <p className="tracking-wide text-neutral-400">{t('footer.tagline')}</p>
         </div>
       </div>
     </footer>
